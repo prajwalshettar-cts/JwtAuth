@@ -36,7 +36,7 @@ public class JwtService {
 
 
     public String getUsername(String token) {
-        return extractClaim(token,Claims::getSubject);
+        return extractAllClaims(token).getSubject();
     }
 
     public <T> T extractClaim(String token, Function<Claims, T> claimsResolver) {
